@@ -62,13 +62,13 @@ jobs:
     steps:
       # Checkout the code from the specified branch
       - name: Check out code
-        uses: actions/checkout@v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.ref }}
           persist-credentials: false
 
       # Bump the version using our custom action
-      - uses: GetStream/android-ci-actions/actions/bump-version@main
+      - uses: GetStream/android-ci-actions/actions/bump-version@43fd2c3ad51daa8cfe12a2cd4b30a71645372c62 # main
         id: bump-version
         with:
           bump: ${{ inputs.bump }}
@@ -76,7 +76,7 @@ jobs:
 
       # Commit the version changes
       - name: Commit changes
-        uses: EndBug/add-and-commit@v9.1.4
+        uses: EndBug/add-and-commit@cc9c08ba6c8df3b93a8f2db63e89b98368ae2ae8 # v11.1.1
         with:
           add: ${{ inputs.file-path }}
           message: "AUTOMATION: Version Bump"
@@ -85,14 +85,14 @@ jobs:
 
       # Push changes to the ci-release branch
       - name: Push changes
-        uses: ad-m/github-push-action@v0.8.0
+        uses: ad-m/github-push-action@881a6320fdb16eb5318c5054f31c218aec2b324c # v1.3.0
         with:
           github_token: ${{ secrets.STREAM_PUBLIC_BOT_TOKEN }}
           branch: ci-release
           force: true
 
       # Setup Java environment
-      - uses: GetStream/android-ci-actions/actions/setup-java@main
+      - uses: GetStream/android-ci-actions/actions/setup-java@43fd2c3ad51daa8cfe12a2cd4b30a71645372c62 # main
 
       # Build the release version
       - name: Release build
@@ -138,7 +138,7 @@ jobs:
 
       # Create GitHub release
       - name: Create Github Release
-        uses: ncipollo/release-action@v1.16.0
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
         with:
           artifacts: "release.tar.gz,foo/*.txt"
           body: ${{ inputs.release-notes != '' && inputs.release-notes || '' }}
@@ -155,7 +155,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Check out code
-        uses: actions/checkout@v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
@@ -164,7 +164,7 @@ jobs:
           git fetch origin ci-release
           git merge --ff-only origin/ci-release
       - name: Push changes
-        uses: ad-m/github-push-action@v0.8.0
+        uses: ad-m/github-push-action@881a6320fdb16eb5318c5054f31c218aec2b324c # v1.3.0
         with:
           github_token: ${{ secrets.STREAM_PUBLIC_BOT_TOKEN }}
           branch: main
@@ -175,7 +175,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Check out code
-        uses: actions/checkout@v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: develop
           fetch-depth: 0
@@ -187,7 +187,7 @@ jobs:
           git fetch origin main
           git merge --no-edit origin/main
       - name: Push changes
-        uses: ad-m/github-push-action@v0.8.0
+        uses: ad-m/github-push-action@881a6320fdb16eb5318c5054f31c218aec2b324c # v1.3.0
         with:
           github_token: ${{ secrets.STREAM_PUBLIC_BOT_TOKEN }}
           branch: develop

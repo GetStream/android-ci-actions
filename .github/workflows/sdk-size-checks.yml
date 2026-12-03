@@ -33,13 +33,13 @@ env:
 jobs:
   compare-sdk-sizes:
     name: Compare SDK sizes
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
-      - uses: GetStream/android-ci-actions/actions/setup-java@main
-      - uses: GetStream/android-ci-actions/actions/gradle-cache@main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: GetStream/android-ci-actions/actions/setup-java@43fd2c3ad51daa8cfe12a2cd4b30a71645372c62 # main
+      - uses: GetStream/android-ci-actions/actions/gradle-cache@43fd2c3ad51daa8cfe12a2cd4b30a71645372c62 # main
         with:
           cache-name: gradle-build
 
@@ -79,7 +79,7 @@ jobs:
           echo "PR_SDK_SIZES=$(cat pr_sdk_sizes.json)" >> $GITHUB_ENV
 
       - name: Post a comment or print size comparison
-        uses: actions/github-script@v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const maxTolerance = process.env.MAX_TOLERANCE;

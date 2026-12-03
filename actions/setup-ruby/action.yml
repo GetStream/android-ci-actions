@@ -1,12 +1,12 @@
 name: 'Setup Ruby'
-description: 'Sets up Ruby environment with version 3.1 and enables bundler caching for faster dependency installation.'
+description: 'Sets up Ruby environment with version 3.3.14 and enables bundler caching for faster dependency installation.'
 author: 'GetStream'
 
 inputs:
   ruby-version:
-    description: 'Ruby version to install (e.g., 3.0, 3.1, 3.2)'
+    description: 'Ruby version to install (e.g., 3.3.14)'
     required: false
-    default: '3.1'
+    default: '3.3.14'
   bundler-cache:
     description: 'Whether to cache bundler dependencies'
     required: false
@@ -16,19 +16,19 @@ runs:
   using: "composite"
   steps:
     - name: Setup Ruby
-      uses: ruby/setup-ruby@v1
+      uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
       with:
         ruby-version: ${{ inputs.ruby-version }}
         bundler-cache: ${{ inputs.bundler-cache }}
 
 # Usage examples:
-# 1. Basic usage (Ruby 3.1 with bundler cache):
+# 1. Basic usage (Ruby 3.3.14 with bundler cache):
 #    - uses: GetStream/android-ci-actions/actions/setup-ruby@main
 #
 # 2. Specific Ruby version:
 #    - uses: GetStream/android-ci-actions/actions/setup-ruby@main
 #      with:
-#        ruby-version: '3.2'
+#        ruby-version: '3.4'
 #
 # 3. Without bundler cache:
 #    - uses: GetStream/android-ci-actions/actions/setup-ruby@main
