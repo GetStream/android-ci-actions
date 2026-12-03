@@ -68,7 +68,7 @@ jobs:
           persist-credentials: false
 
       # Bump the version using our custom action
-      - uses: GetStream/android-ci-actions/actions/bump-version@43fd2c3ad51daa8cfe12a2cd4b30a71645372c62 # main
+      - uses: GetStream/android-ci-actions/actions/bump-version@main
         id: bump-version
         with:
           bump: ${{ inputs.bump }}
@@ -92,7 +92,7 @@ jobs:
           force: true
 
       # Setup Java environment
-      - uses: GetStream/android-ci-actions/actions/setup-java@43fd2c3ad51daa8cfe12a2cd4b30a71645372c62 # main
+      - uses: GetStream/android-ci-actions/actions/setup-java@main
 
       # Build the release version
       - name: Release build
