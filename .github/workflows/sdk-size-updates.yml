@@ -33,11 +33,11 @@ env:
 jobs:
   update-sdk-sizes:
     name: Update SDK sizes
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: GetStream/android-ci-actions/actions/setup-java@main
@@ -109,7 +109,7 @@ jobs:
           git commit -m "[skip ci] Update SDK sizes" || echo "No changes to commit"
 
       - name: Push changes
-        uses: ad-m/github-push-action@master
+        uses: ad-m/github-push-action@881a6320fdb16eb5318c5054f31c218aec2b324c # v1.3.0
         with:
           github_token: ${{ secrets.GITHUB_PAT }}
           branch: ${{ env.BRANCH_NAME }}

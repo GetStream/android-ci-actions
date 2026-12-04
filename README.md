@@ -126,7 +126,7 @@ The action performs the following operations:
 
 ### Setup Java
 
-This action sets up a Java environment with version 17 and Adopt distribution by default. 
+This action sets up a Java environment with version 17 and the Temurin distribution by default. 
 
 #### Usage
 
@@ -139,7 +139,7 @@ jobs:
       - uses: GetStream/android-ci-actions/actions/setup-java@main
         with:
           java-version: '17'      # Optional: Java version (default: 17)
-          distribution: 'adopt'   # Optional: Java distribution (default: adopt)
+          distribution: 'temurin' # Optional: Java distribution (default: temurin)
 ```
 
 #### Inputs
@@ -147,7 +147,7 @@ jobs:
 | Input | Description | Required | Default |
 |-------|-------------|----------|---------|
 | `java-version` | Java version to install (e.g., 8, 11, 17, 21) | No | 17 |
-| `distribution` | Java distribution (adopt, temurin, zulu, amazon, microsoft) | No | adopt |
+| `distribution` | Java distribution (temurin, zulu, corretto, microsoft) | No | temurin |
 
 ### Gradle Cache
 
